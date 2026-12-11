@@ -47,15 +47,31 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
 section{padding:44px 0}
 .sticky{display:block;position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;box-shadow:0 -4px 16px #0002;text-align:center;z-index:9}
 .sticky .btn{width:100%;padding:14px}body{padding-bottom:70px}}
+
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.w{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 6px 20px #b9651a14}
+.w i{font-style:normal;font-size:30px;display:block;margin-bottom:8px}.w b{font-family:'Segoe UI',Arial;display:block;margin-bottom:6px;font-size:17px}
+.calc{background:var(--card);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:0 6px 20px #b9651a14;font-family:'Segoe UI',Arial}
+.calc label{display:block;margin:14px 0 4px;font-size:14px;color:var(--mute)}.calc label b{color:var(--ink);float:right}
+.calc input[type=range]{width:100%;padding:0;accent-color:var(--acc)}
+.res{background:var(--sand);border-radius:16px;padding:24px;text-align:center}.res .big{font-size:36px;font-weight:700;color:var(--acc2);margin:6px 0}
+.res small{color:var(--mute);display:block;margin-top:10px;line-height:1.4}
+details{background:var(--card);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17px}details p{margin-top:10px;color:#5a4d42}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.quick a{font-family:'Segoe UI',Arial;text-decoration:none;color:var(--ink);background:#fff;border-radius:30px;padding:10px 18px;font-weight:600;font-size:15px;box-shadow:0 2px 8px #0001}
+.urg{display:inline-block;background:#fff;border-radius:30px;padding:6px 14px;font-family:'Segoe UI',Arial;font-size:13px;margin-bottom:14px;box-shadow:0 2px 8px #0001}.urg:before{content:"";display:inline-block;width:8px;height:8px;background:#3aa35a;border-radius:50%;margin-right:8px}
+@media(max-width:760px){.why{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}
+.sticky{display:flex!important;gap:8px}.sticky .btn{flex:1;padding:13px 8px;font-size:15px}.sticky .btn.o{margin:0;background:#fff}}
 </style></head><body>
 
 <header class="hero"><div class="wrap">
 <div>
-<div class="tag">Продаётся · Сочи, Хостинский район</div>
+<div class="urg">Показы по записи · на этой неделе есть свободные окна</div><br><div class="tag">Продаётся · Сочи, Хостинский район</div>
 <h1>Трёхэтажный дом у моря с панорамным видом</h1>
 <p>420 м² на участке 12 соток. Шаг до пляжа, тишина закрытого посёлка и готовый к жизни интерьер.</p>
 <div class="price">100 000 000 ₽<small>Прямая продажа от собственника, без комиссии агентов</small></div>
 <div class="bt"><a class="btn" href="#form">Записаться на просмотр</a><a class="btn o" href="https://t.me/karpovea7">Написать в Telegram</a></div>
+<div class="quick" id="quick"></div>
 </div>
 </div></header>
 
@@ -67,6 +83,12 @@ section{padding:44px 0}
 <div class="fact"><div class="num">200 м</div><span>до моря</span></div>
 </div></div>
 
+<section class="alt"><div class="wrap"><h2>Почему именно этот дом</h2><div class="why">
+<div class="w"><i>🌊</i><b>Море у порога</b>200 м до пляжа и панорамный вид из каждой спальни и с террасы.</div>
+<div class="w"><i>🏡</i><b>Всё готово к жизни</b>Дом 2021 года, дизайнерский интерьер, умный дом. Въезжайте с чемоданом.</div>
+<div class="w"><i>🔒</i><b>Закрытый посёлок</b>Охрана, видеонаблюдение, тихо, нет транзитного движения.</div>
+<div class="w"><i>🏊</i><b>Свой курорт</b>Бассейн, сауна, сад 12 соток и терраса для вечеров на закате.</div>
+</div></div></section>
 <section><div class="wrap"><h2>Фотографии</h2>
 <div class="gal">
 <a class="ph" href="img/drone.jpg" style="background-image:linear-gradient(transparent 65%,#0006),url(img/drone.jpg)">Дом и участок с высоты</a>
@@ -101,16 +123,51 @@ section{padding:44px 0}
 <div class="doc"><b>Быстрая сделка</b>Подготовим документы за 5 дней, можно с мебелью.</div>
 </div></div></section>
 
+<section><div class="wrap"><h2>Ориентировочный платёж</h2>
+<div class="calc"><div>
+<label>Стоимость дома <b>100 000 000 ₽</b></label>
+<label>Первоначальный взнос <b id="dpv"></b></label><input type="range" id="dp" min="20" max="90" value="30">
+<label>Ставка в год <b id="rv"></b></label><input type="range" id="r" min="5" max="25" step="0.5" value="12">
+<label>Срок <b id="tv"></b></label><input type="range" id="t" min="5" max="30" value="20">
+</div><div class="res"><div>Ежемесячный платёж</div><div class="big" id="pay"></div><div id="sum"></div>
+<small>Расчёт ориентировочный, не является предложением банка. Точные условия подскажем при записи на просмотр.</small></div></div></div></section>
+
+<section class="alt"><div class="wrap two"><div><h2>Частые вопросы</h2>
+<details><summary>Можно ли торговаться?</summary><p>Да, обсудим при личном просмотре. Серьёзным покупателям готовы идти навстречу.</p></details>
+<details><summary>Какие документы есть?</summary><p>Один собственник, обременений нет. Выписка ЕГРН и документы на дом и землю предоставляются перед сделкой.</p></details>
+<details><summary>Возможна ли ипотека?</summary><p>Да, сделка возможна с привлечением банка, а также за наличные через безопасную расчётную ячейку.</p></details>
+<details><summary>Можно ли купить с мебелью?</summary><p>Да, мебель и техника по договорённости входят в цену.</p></details>
+<details><summary>Как быстро можно оформить сделку?</summary><p>От 5 рабочих дней после согласования условий.</p></details>
+</div><div><h2>Как купить</h2><ul class="c"><li>1. Оставляете заявку или пишете в Telegram</li><li>2. Выбираем время и показываем дом лично или по видеосвязи</li><li>3. Согласуем цену и условия сделки</li><li>4. Проверяем документы и подписываем договор</li><li>5. Получаете ключи</li></ul></div></div></section>
 <section id="form"><div class="wrap"><div class="cta">
-<h2>Запишитесь на просмотр</h2><p>Перезвоним в течение 15 минут и подберём удобное время.</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'">
-<input placeholder="Ваше имя" required><input type="tel" placeholder="Телефон" required><input placeholder="Удобное время (необязательно)">
-<button class="btn">Отправить заявку</button></form>
+<h2>Запишитесь на просмотр</h2><p>Напишите нам: ответим в течение 15 минут и подберём удобное время.</p>
+<form id="f">
+<input id="fn" placeholder="Ваше имя" required><input id="fp" type="tel" placeholder="Телефон" required><input id="ft" placeholder="Удобное время (необязательно)">
+<button class="btn">Отправить заявку в Telegram</button></form>
 <div class="owner"><div class="ava">👤</div><div style="text-align:left"><b>Евгений Карпов</b><br>Собственник · <a style="color:#fff" href="https://t.me/karpovea7">Telegram @karpovea7</a></div></div>
 </div></div></section>
 
 <footer>Демонстрационная страница. Все данные условные, изображения созданы нейросетью.</footer>
-<div class="sticky"><a class="btn" href="#form">Записаться на просмотр</a></div>
+<div class="sticky" id="stk"><a class="btn" href="#form">Записаться</a></div>
 <div id="lb" style="display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;cursor:pointer"><img style="max-width:94vw;max-height:92vh;border-radius:10px"></div>
 <script>const lb=document.getElementById('lb');document.querySelectorAll('.gal a').forEach(a=>a.onclick=e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none'</script>
+<script>
+// Настройки контактов. Пустой телефон = кнопки WhatsApp/звонка скрыты.
+const CFG={tg:'karpovea7',phone:'',metrika:''};
+const msg=encodeURIComponent('Здравствуйте! Хочу посмотреть дом в Сочи.');
+const q=document.getElementById('quick'),stk=document.getElementById('stk');
+const links=[['Telegram','https://t.me/'+CFG.tg+'?text='+msg]];
+if(CFG.phone){links.push(['WhatsApp','https://wa.me/'+CFG.phone+'?text='+msg]);links.push(['Позвонить','tel:+'+CFG.phone])}
+links.forEach(([t,h])=>{if(CFG.phone)q.insertAdjacentHTML('beforeend','<a href="'+h+'">'+t+'</a>');stk.insertAdjacentHTML('beforeend','<a class="btn o" href="'+h+'">'+t+'</a>')});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const m='Заявка на просмотр дома в Сочи.\nИмя: '+fn.value+'\nТелефон: '+fp.value+(ft.value?'\nВремя: '+ft.value:'');
+ location.href='https://t.me/'+CFG.tg+'?text='+encodeURIComponent(m)};
+const f=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ');
+function calc(){const P=1e8,d=+dp.value,r=+document.getElementById('r').value,t=+document.getElementById('t').value;
+ const L=P*(1-d/100),i=r/1200,n=t*12,pay=L*i/(1-Math.pow(1+i,-n));
+ dpv.textContent=d+'% · '+f(P*d/100)+' ₽';rv.textContent=r+'%';tv.textContent=t+' лет';
+ document.getElementById('pay').textContent=f(pay)+' ₽';document.getElementById('sum').textContent='Кредит: '+f(L)+' ₽'}
+['dp','r','t'].forEach(id=>document.getElementById(id).oninput=calc);calc();
+if(CFG.metrika){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(CFG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true})}
+</script>
 </body></html>
