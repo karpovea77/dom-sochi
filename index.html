@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="lib/pannellum.css"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Трёхэтажный дом в Сочи — 100 000 000 ₽</title>
 <meta name="description" content="Продаётся трёхэтажный дом 420 м² с видом на море в Сочи. Запишитесь на просмотр.">
 <style>
@@ -62,7 +62,7 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 .urg{display:inline-block;background:#fff;border-radius:30px;padding:6px 14px;font-family:'Segoe UI',Arial;font-size:13px;margin-bottom:14px;box-shadow:0 2px 8px #0001}.urg:before{content:"";display:inline-block;width:8px;height:8px;background:#3aa35a;border-radius:50%;margin-right:8px}
 @media(max-width:760px){.why{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}
 .sticky{display:flex!important;gap:8px}.sticky .btn{flex:1;padding:13px 8px;font-size:15px}.sticky .btn.o{margin:0;background:#fff}}
-</style></head><body>
+@media(max-width:760px){#pano{height:380px!important}}</style></head><body>
 
 <header class="hero"><div class="wrap">
 <div>
@@ -105,6 +105,10 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 <a class="ph" href="img/sunset.jpg" style="background-image:linear-gradient(transparent 65%,#0006),url(img/sunset.jpg)">Закат над садом</a>
 </div></div></section>
 
+<section class="alt"><div class="wrap"><h2>Виртуальный тур 360°</h2>
+<p style="margin-bottom:16px">Крутите панораму пальцем или мышкой и осматривайтесь по сторонам, как будто вы уже в доме.</p>
+<div id="pano" style="width:100%;height:520px;border-radius:20px;overflow:hidden"></div>
+<p style="color:var(--mute);font-size:13px;margin-top:10px">Демо-режим: для примера показана чужая панорама зала (Waldyrious, Wikimedia Commons, CC BY-SA 4.0). В боевой версии здесь будут 360°-панорамы комнат этого дома с переходами между ними.</p></div></section>
 <section class="alt"><div class="wrap two">
 <div><h2>О доме</h2><p>Светлый современный дом в средиземноморском стиле: высокие потолки, панорамное остекление и большие террасы на каждом этаже. Весь первый этаж — общая зона, второй — спальни, на третьем кабинет и терраса с видом на море.</p><br><p>Дом построен в 2021 году из монолита и газобетона, с тёплыми полами и системой «умный дом». Можно въезжать и жить.</p></div>
 <div><h2>Что входит</h2><ul class="c">
@@ -151,7 +155,9 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 <div class="sticky" id="stk"><a class="btn" href="#form">Записаться</a></div>
 <div id="lb" style="display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;cursor:pointer"><img style="max-width:94vw;max-height:92vh;border-radius:10px"></div>
 <script>const lb=document.getElementById('lb');document.querySelectorAll('.gal a').forEach(a=>a.onclick=e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none'</script>
+<script src="lib/pannellum.js"></script>
 <script>
+pannellum.viewer("pano",{type:"equirectangular",panorama:"img/demo360.jpg",autoLoad:true,autoRotate:-2,showFullscreenCtrl:true,hfov:100,lang:{loadButtonLabel:"Нажмите для просмотра"}});
 // Настройки контактов. Пустой телефон = кнопки WhatsApp/звонка скрыты.
 const CFG={tg:'karpovea7',phone:'',metrika:''};
 const msg=encodeURIComponent('Здравствуйте! Хочу посмотреть дом в Сочи.');
