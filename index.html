@@ -158,13 +158,13 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 <script>const lb=document.getElementById('lb');document.querySelectorAll('.gal a').forEach(a=>a.onclick=e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none'</script>
 <script src="lib/pannellum.js"></script>
 <script>
-const SC=[['pano1','Гостиная'],['pano2','Кухня-столовая'],['pano5','Бассейн и сад'],['pano4','Терраса с видом'],['pano3','Мастер-спальня']];
+const SC=[['pano8','Двор и вход'],['pano1','Гостиная'],['pano2','Кухня-столовая'],['pano5','Бассейн и сад'],['pano4','Терраса с видом'],['pano3','Мастер-спальня'],['pano6','Ванная'],['pano7','Сауна и спа']];
 const scenes={};
 SC.forEach(([id,t],i)=>{const hs=[];
  if(i<SC.length-1)hs.push({pitch:-4,yaw:72,type:'scene',text:'Далее: '+SC[i+1][1],sceneId:SC[i+1][0]});
  if(i>0)hs.push({pitch:-4,yaw:-72,type:'scene',text:'Назад: '+SC[i-1][1],sceneId:SC[i-1][0]});
  scenes[id]={title:t,type:'equirectangular',panorama:'img/'+id+'.jpg',haov:180,vaov:60,vOffset:0,hfov:85,minHfov:45,maxHfov:100,pitch:0,yaw:0,hotSpots:hs}});
-const pv=pannellum.viewer("pano",{default:{firstScene:'pano1',sceneFadeDuration:800,autoLoad:true,showFullscreenCtrl:true},scenes});
+const pv=pannellum.viewer("pano",{default:{firstScene:'pano8',sceneFadeDuration:800,autoLoad:true,showFullscreenCtrl:true},scenes});
 const tb=document.getElementById('tourbtn');SC.forEach(([id,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{pv.loadScene(id);[...tb.children].forEach(x=>x.classList.toggle('on',x===b))};tb.appendChild(b)});tb.children[0].classList.add('on');
 pv.on('scenechange',id=>{[...tb.children].forEach((x,i)=>x.classList.toggle('on',SC[i][0]===id))});
 // Настройки контактов. Пустой телефон = кнопки WhatsApp/звонка скрыты.
