@@ -62,7 +62,7 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 .urg{display:inline-block;background:#fff;border-radius:30px;padding:6px 14px;font-family:'Segoe UI',Arial;font-size:13px;margin-bottom:14px;box-shadow:0 2px 8px #0001}.urg:before{content:"";display:inline-block;width:8px;height:8px;background:#3aa35a;border-radius:50%;margin-right:8px}
 @media(max-width:760px){.why{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}
 .sticky{display:flex!important;gap:8px}.sticky .btn{flex:1;padding:13px 8px;font-size:15px}.sticky .btn.o{margin:0;background:#fff}}
-@media(max-width:760px){#pano{height:380px!important}}</style></head><body>
+@media(max-width:760px){#pano{height:380px!important}}.tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tb button{font-family:"Segoe UI",Arial;border:0;background:#fff;border-radius:30px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px #0001}.tb button.on{background:var(--acc);color:#fff}</style></head><body>
 
 <header class="hero"><div class="wrap">
 <div>
@@ -106,9 +106,10 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 </div></div></section>
 
 <section class="alt"><div class="wrap"><h2>Виртуальный тур 360°</h2>
-<p style="margin-bottom:16px">Крутите панораму пальцем или мышкой и осматривайтесь по сторонам, как будто вы уже в доме.</p>
+<p style="margin-bottom:16px">Осматривайтесь пальцем или мышкой, переходите между комнатами стрелками или кнопками ниже. Так вы пройдёте по дому, не выезжая из дома.</p>
+<div id="tourbtn" class="tb"></div>
 <div id="pano" style="width:100%;height:520px;border-radius:20px;overflow:hidden"></div>
-<p style="color:var(--mute);font-size:13px;margin-top:10px">Демо-режим: для примера показана чужая панорама зала (Waldyrious, Wikimedia Commons, CC BY-SA 4.0). В боевой версии здесь будут 360°-панорамы комнат этого дома с переходами между ними.</p></div></section>
+<p style="color:var(--mute);font-size:13px;margin-top:10px">Тур ознакомительный: изображения созданы нейросетью. В боевой версии здесь будут настоящие 360°-панорамы вашего дома.</p></div></section>
 <section class="alt"><div class="wrap two">
 <div><h2>О доме</h2><p>Светлый современный дом в средиземноморском стиле: высокие потолки, панорамное остекление и большие террасы на каждом этаже. Весь первый этаж — общая зона, второй — спальни, на третьем кабинет и терраса с видом на море.</p><br><p>Дом построен в 2021 году из монолита и газобетона, с тёплыми полами и системой «умный дом». Можно въезжать и жить.</p></div>
 <div><h2>Что входит</h2><ul class="c">
@@ -157,7 +158,15 @@ summary{cursor:pointer;font-family:'Segoe UI',Arial;font-weight:600;font-size:17
 <script>const lb=document.getElementById('lb');document.querySelectorAll('.gal a').forEach(a=>a.onclick=e=>{e.preventDefault();lb.querySelector('img').src=a.href;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none'</script>
 <script src="lib/pannellum.js"></script>
 <script>
-pannellum.viewer("pano",{type:"equirectangular",panorama:"img/demo360.jpg",autoLoad:true,autoRotate:-2,showFullscreenCtrl:true,hfov:100,lang:{loadButtonLabel:"Нажмите для просмотра"}});
+const SC=[['pano1','Гостиная'],['pano2','Кухня-столовая'],['pano5','Бассейн и сад'],['pano4','Терраса с видом'],['pano3','Мастер-спальня']];
+const scenes={};
+SC.forEach(([id,t],i)=>{const hs=[];
+ if(i<SC.length-1)hs.push({pitch:-4,yaw:72,type:'scene',text:'Далее: '+SC[i+1][1],sceneId:SC[i+1][0]});
+ if(i>0)hs.push({pitch:-4,yaw:-72,type:'scene',text:'Назад: '+SC[i-1][1],sceneId:SC[i-1][0]});
+ scenes[id]={title:t,type:'equirectangular',panorama:'img/'+id+'.jpg',haov:180,vaov:60,vOffset:0,hfov:85,minHfov:45,maxHfov:100,pitch:0,yaw:0,hotSpots:hs}});
+const pv=pannellum.viewer("pano",{default:{firstScene:'pano1',sceneFadeDuration:800,autoLoad:true,showFullscreenCtrl:true},scenes});
+const tb=document.getElementById('tourbtn');SC.forEach(([id,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{pv.loadScene(id);[...tb.children].forEach(x=>x.classList.toggle('on',x===b))};tb.appendChild(b)});tb.children[0].classList.add('on');
+pv.on('scenechange',id=>{[...tb.children].forEach((x,i)=>x.classList.toggle('on',SC[i][0]===id))});
 // Настройки контактов. Пустой телефон = кнопки WhatsApp/звонка скрыты.
 const CFG={tg:'karpovea7',phone:'',metrika:''};
 const msg=encodeURIComponent('Здравствуйте! Хочу посмотреть дом в Сочи.');
